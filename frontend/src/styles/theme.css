@@ -1,0 +1,399 @@
+:root {
+  --kb-navy: #101b35;
+  --kb-navy-light: #1a2a4f;
+  --kb-navy-soft: #24365e;
+  --kb-green: #00a86b;
+  --kb-green-dark: #008c59;
+  --kb-lime: #b6f23a;
+  --kb-bg: #f5f7fa;
+  --kb-card: #ffffff;
+  --kb-text: #101b35;
+  --kb-muted: #64748b;
+  --kb-border: rgba(16, 27, 53, 0.08);
+  --kb-shadow-sm: 0 2px 8px rgba(16, 27, 53, 0.05);
+  --kb-shadow-md: 0 6px 24px rgba(16, 27, 53, 0.08);
+  --kb-radius: 14px;
+  --kb-radius-lg: 18px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: var(--kb-bg);
+  color: var(--kb-text);
+  -webkit-font-smoothing: antialiased;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Navbar */
+.kb-navbar {
+  background-color: var(--kb-navy);
+  box-shadow: 0 2px 14px rgba(16, 27, 53, 0.18);
+  padding-top: 0.7rem;
+  padding-bottom: 0.7rem;
+}
+
+.kb-brand-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--kb-green);
+  color: #ffffff;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  box-shadow: 0 0 0 2px rgba(182, 242, 58, 0.35);
+}
+
+.kb-navbar .nav-link {
+  color: rgba(255, 255, 255, 0.78);
+  font-weight: 500;
+  font-size: 0.92rem;
+  padding: 0.45rem 0.85rem;
+  border-radius: 8px;
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.kb-navbar .nav-link:hover,
+.kb-navbar .nav-link.active {
+  color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.kb-navbar .nav-link.active {
+  color: var(--kb-lime);
+}
+
+/* Buttons */
+.btn-kb-green {
+  background-color: var(--kb-green);
+  border-color: var(--kb-green);
+  color: #ffffff;
+  font-weight: 600;
+  border-radius: 10px;
+  transition: background-color 0.15s ease, transform 0.1s ease;
+}
+
+.btn-kb-green:hover {
+  background-color: var(--kb-green-dark);
+  border-color: var(--kb-green-dark);
+  color: #ffffff;
+}
+
+.btn-kb-navy {
+  background-color: var(--kb-navy);
+  border-color: var(--kb-navy);
+  color: #ffffff;
+  font-weight: 600;
+  border-radius: 10px;
+}
+
+.btn-kb-navy:hover {
+  background-color: var(--kb-navy-light);
+  border-color: var(--kb-navy-light);
+  color: #ffffff;
+}
+
+.btn-kb-lime {
+  background-color: var(--kb-lime);
+  border-color: var(--kb-lime);
+  color: var(--kb-navy);
+  font-weight: 700;
+  border-radius: 10px;
+}
+
+.btn-kb-lime:hover {
+  background-color: #a4e02a;
+  border-color: #a4e02a;
+  color: var(--kb-navy);
+}
+
+/* Cards */
+.kb-card {
+  background-color: var(--kb-card);
+  border: 1px solid var(--kb-border);
+  border-radius: var(--kb-radius);
+  box-shadow: var(--kb-shadow-sm);
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.kb-card-hover:hover {
+  box-shadow: var(--kb-shadow-md);
+  transform: translateY(-2px);
+}
+
+/* Hero / Featured Banner */
+.kb-hero-banner {
+  background-color: var(--kb-navy);
+  color: #ffffff;
+  border-radius: var(--kb-radius-lg);
+  box-shadow: var(--kb-shadow-md);
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.kb-hero-banner::after {
+  content: '';
+  position: absolute;
+  top: -40%;
+  right: -10%;
+  width: 340px;
+  height: 340px;
+  background: radial-gradient(circle, rgba(0, 168, 107, 0.28) 0%, rgba(16, 27, 53, 0) 70%);
+  pointer-events: none;
+}
+
+/* Scoreboard Header */
+.kb-scoreboard-header {
+  background-color: var(--kb-navy);
+  color: #ffffff;
+  border-radius: var(--kb-radius-lg);
+  box-shadow: var(--kb-shadow-md);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.kb-score-big {
+  font-size: clamp(1.85rem, 3.6vw, 2.75rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+.kb-stat-pill {
+  background-color: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 10px;
+  padding: 0.4rem 0.75rem;
+}
+
+/* Live indicator pulse */
+.live-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #ef4444;
+  animation: kb-pulse 1.5s infinite;
+}
+
+.live-dot-lime {
+  background-color: var(--kb-lime);
+}
+
+@keyframes kb-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.65);
+  }
+  70% {
+    box-shadow: 0 0 0 7px rgba(239, 68, 68, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0);
+  }
+}
+
+/* Ball chips */
+.ball-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 34px;
+  height: 34px;
+  padding: 0 0.4rem;
+  border-radius: 50%;
+  font-size: 0.78rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+}
+
+.ball-chip-dot {
+  background-color: #e2e8f0;
+  color: #475569;
+}
+
+.ball-chip-run {
+  background-color: #f1f5f9;
+  color: var(--kb-navy);
+  border: 1px solid #cbd5e1;
+}
+
+.ball-chip-four {
+  background-color: #0284c7;
+  color: #ffffff;
+}
+
+.ball-chip-six {
+  background-color: var(--kb-green);
+  color: #ffffff;
+  box-shadow: 0 2px 6px rgba(0, 168, 107, 0.3);
+}
+
+.ball-chip-wicket {
+  background-color: #dc2626;
+  color: #ffffff;
+  box-shadow: 0 2px 6px rgba(220, 38, 38, 0.3);
+}
+
+.ball-chip-extra {
+  background-color: #fef3c7;
+  color: #92400e;
+  border: 1px solid #fcd34d;
+  border-radius: 999px;
+  font-size: 0.7rem;
+}
+
+/* Tabs */
+.kb-tabs {
+  display: flex;
+  gap: 0.4rem;
+  overflow-x: auto;
+  padding-bottom: 0.25rem;
+  scrollbar-width: none;
+}
+
+.kb-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.kb-tab-btn {
+  border: 1px solid transparent;
+  background-color: transparent;
+  color: var(--kb-muted);
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding: 0.55rem 1rem;
+  border-radius: 10px;
+  white-space: nowrap;
+  transition: all 0.15s ease;
+}
+
+.kb-tab-btn:hover {
+  background-color: rgba(16, 27, 53, 0.05);
+  color: var(--kb-navy);
+}
+
+.kb-tab-btn.active {
+  background-color: var(--kb-navy);
+  color: #ffffff;
+}
+
+/* Team Crest */
+.team-crest {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  color: #ffffff;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  flex-shrink: 0;
+  box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.18);
+}
+
+/* Predictions option card */
+.pred-option {
+  border: 2px solid var(--kb-border);
+  border-radius: 12px;
+  padding: 0.9rem 1rem;
+  background: #ffffff;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+  text-align: left;
+  width: 100%;
+}
+
+.pred-option:hover:not(:disabled) {
+  border-color: var(--kb-green);
+  background-color: rgba(0, 168, 107, 0.04);
+}
+
+.pred-option.selected {
+  border-color: var(--kb-green);
+  background-color: rgba(0, 168, 107, 0.09);
+  box-shadow: 0 0 0 3px rgba(0, 168, 107, 0.14);
+}
+
+.pred-option:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Podium */
+.podium-card {
+  border-radius: 16px;
+  padding: 1.25rem 1rem;
+  text-align: center;
+  position: relative;
+}
+
+.podium-1 {
+  background-color: var(--kb-navy);
+  color: #ffffff;
+  border: 2px solid var(--kb-lime);
+  box-shadow: 0 10px 26px rgba(16, 27, 53, 0.18);
+}
+
+.podium-2 {
+  background-color: #ffffff;
+  border: 2px solid #cbd5e1;
+}
+
+.podium-3 {
+  background-color: #ffffff;
+  border: 2px solid #fdba74;
+}
+
+/* Skeleton */
+.kb-skeleton {
+  background: linear-gradient(90deg, #e2e8f0 25%, #f1f5f9 50%, #e2e8f0 75%);
+  background-size: 200% 100%;
+  animation: kb-shimmer 1.3s infinite linear;
+  border-radius: 8px;
+}
+
+@keyframes kb-shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* Chat & AI scroll area */
+.kb-scroll-panel {
+  max-height: 360px;
+  overflow-y: auto;
+}
+
+.kb-chat-bubble {
+  background-color: #f1f5f9;
+  border-radius: 12px;
+  padding: 0.55rem 0.8rem;
+}
+
+.kb-chat-bubble-own {
+  background-color: rgba(0, 168, 107, 0.12);
+  border: 1px solid rgba(0, 168, 107, 0.25);
+}
+
+.kb-footer {
+  background-color: var(--kb-navy);
+  color: rgba(255, 255, 255, 0.72);
+}
+
+/* Accessibility focus ring */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--kb-green);
+  outline-offset: 2px;
+}

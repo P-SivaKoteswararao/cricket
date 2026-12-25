@@ -1,0 +1,73 @@
+package com.krikbuzz.live.ball;
+
+import java.time.Instant;
+
+public record BallEventDto(
+        Long id,
+        String matchId,
+        long seq,
+        int cycleNumber,
+        int inningsNumber,
+        int overNumber,
+        int displayOver,
+        int ballInOver,
+        String overBallLabel,
+        boolean legalDelivery,
+        int runsOffBat,
+        int extraRuns,
+        int totalRuns,
+        ExtraType extraType,
+        boolean wicket,
+        WicketType wicketType,
+        String dismissedPlayer,
+        String batterName,
+        String nonStrikerName,
+        String bowlerName,
+        String badge,
+        String commentaryText,
+        String aiCommentary,
+        String commentaryStatus,
+        int teamScore,
+        int teamWickets,
+        String oversDisplay,
+        double runRate,
+        boolean overCompleted,
+        boolean inningsCompleted,
+        Instant eventTimestamp
+) {
+    public static BallEventDto from(BallEvent b) {
+        return new BallEventDto(
+                b.getId(),
+                b.getMatchId(),
+                b.getSeq(),
+                b.getCycleNumber(),
+                b.getInningsNumber(),
+                b.getOverNumber(),
+                b.getOverNumber() + 1,
+                b.getBallInOver(),
+                b.getOverNumber() + "." + b.getBallInOver(),
+                b.isLegalDelivery(),
+                b.getRunsOffBat(),
+                b.getExtraRuns(),
+                b.getTotalRuns(),
+                b.getExtraType(),
+                b.isWicket(),
+                b.getWicketType(),
+                b.getDismissedPlayer(),
+                b.getBatterName(),
+                b.getNonStrikerName(),
+                b.getBowlerName(),
+                b.getBadge(),
+                b.getCommentaryText(),
+                b.getAiCommentary(),
+                b.getCommentaryStatus(),
+                b.getTeamScore(),
+                b.getTeamWickets(),
+                b.getOversDisplay(),
+                b.getRunRate(),
+                b.isOverCompleted(),
+                b.isInningsCompleted(),
+                b.getEventTimestamp()
+        );
+    }
+}
